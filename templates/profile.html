@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <title>Profile</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #0f172a;
+            color: white;
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .card {
+            background: #1e293b;
+            padding: 30px;
+            border-radius: 16px;
+            width: 500px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+        }
+
+        h1 {
+            margin-bottom: 20px;
+        }
+
+        .item {
+            background: #334155;
+            padding: 12px;
+            border-radius: 10px;
+            margin-bottom: 10px;
+            word-break: break-word;
+        }
+
+        .label {
+            color: #94a3b8;
+            font-size: 12px;
+        }
+
+        .value {
+            font-size: 14px;
+            margin-top: 4px;
+        }
+
+        .roles {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .badge {
+            background: #3b82f6;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+        }
+
+        a {
+            color: #60a5fa;
+            text-decoration: none;
+        }
+    </style>
+</head>
+<body>
+
+<div class="card">
+    <h1>👤 Twój profil</h1>
+
+    <div class="item">
+        <div class="label">Username</div>
+        <div class="value">{{ username }}</div>
+    </div>
+
+    <div class="item">
+        <div class="label">Email</div>
+        <div class="value">{{ email }}</div>
+    </div>
+
+    <div class="item">
+        <div class="label">Issuer</div>
+        <div class="value">{{ issuer }}</div>
+    </div>
+
+    <div class="item">
+        <div class="label">Role</div>
+        <div class="roles">
+            {% for role in client_roles %}
+                <div class="badge">{{ role }}</div>
+            {% endfor %}
+        </div>
+    </div>
+
+    <div class="item">
+        <a href="/logout">🚪 Wyloguj się</a>
+    </div>
+
+</div>
+
+</body>
+</html>
